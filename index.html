@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Motafer | AI Growth Marketing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    * { border-radius: 0 !important; }
+    [class~="text-indigo-600"] {
+      color: #0d63a5 !important;
+      background-image: linear-gradient(180deg, #0d63a5 0%, #07396d 55%, #001a49 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [class~="border-indigo-600"] {
+      border-color: transparent !important;
+      border-image: linear-gradient(180deg, #0d63a5 0%, #07396d 55%, #001a49 100%) 1 !important;
+    }
+    .ai-case-card {
+      transition: background-image 180ms ease, border-color 180ms ease;
+    }
+    .ai-case-card h3 {
+      font-size: 1.46rem;
+      line-height: 1.3;
+    }
+    .ai-strategy-title-label { letter-spacing: 0.2em; }
+    .ai-case-card:hover,
+    .ai-case-card:focus-within {
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%);
+      border-color: #07386b;
+    }
+    .ai-case-card:hover *,
+    .ai-case-card:focus-within * {
+      color: #ffffff !important;
+    }
+    .ai-case-card:hover [class~="text-indigo-600"],
+    .ai-case-card:focus-within [class~="text-indigo-600"] {
+      background-image: none;
+      -webkit-text-fill-color: #ffffff;
+    }
+    .ai-case-card:hover [class~="bg-slate-50"],
+    .ai-case-card:focus-within [class~="bg-slate-50"] {
+      background-color: rgba(0, 0, 0, 0.14) !important;
+    }
+    a:not([aria-label="Rafael Motafer home"]),
+    button,
+    [role="button"],
+    summary {
+      transition: background-image 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .hero-title-word {
+      font-style: italic;
+      transition: background-image 180ms ease, color 180ms ease;
+    }
+    .hero-title-word:hover {
+      color: transparent;
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    a:not([aria-label="Rafael Motafer home"]):hover,
+    a:not([aria-label="Rafael Motafer home"]):focus-visible,
+    button:hover,
+    button:focus-visible,
+    [role="button"]:hover,
+    [role="button"]:focus-visible,
+    summary:hover,
+    summary:focus-visible,
+    input[type="button"]:hover,
+    input[type="button"]:focus-visible,
+    input[type="submit"]:hover,
+    input[type="submit"]:focus-visible {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%) !important;
+      background-color: transparent !important;
+      border-color: #07386b !important;
+    }
+    a:not([aria-label="Rafael Motafer home"]):hover *,
+    a:not([aria-label="Rafael Motafer home"]):focus-visible *,
+    button:hover *,
+    button:focus-visible *,
+    [role="button"]:hover *,
+    [role="button"]:focus-visible *,
+    summary:hover *,
+    summary:focus-visible * {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+    }
+    a:not([aria-label="Rafael Motafer home"]):hover [class~="text-indigo-600"],
+    a:not([aria-label="Rafael Motafer home"]):focus-visible [class~="text-indigo-600"],
+    button:hover [class~="text-indigo-600"],
+    button:focus-visible [class~="text-indigo-600"],
+    [role="button"]:hover [class~="text-indigo-600"],
+    [role="button"]:focus-visible [class~="text-indigo-600"] {
+      background-image: none;
+    }
+    [class~="hover:text-indigo-800"]:hover { opacity: 0.8; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .ai-case-strategy summary::after {
+      content: "+";
+      flex: none;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .ai-case-strategy[open] summary::after { content: "−"; }
+    .portfolio-collapsible {
+      padding-block: 2rem;
+    }
+    .portfolio-collapsible > summary::after {
+      content: "+";
+      flex: none;
+      margin-left: auto;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .portfolio-collapsible[open] > summary::after { content: "−"; }
+    .ai-case-meta-secondary {
+      margin-top: 0.65rem;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .ai-case-meta-secondary + .ai-case-meta-secondary { margin-top: 0.35rem; }
+    .ai-case-meta-secondary + p:not(.ai-case-meta-secondary) { margin-top: 0.9rem; }
+    .ai-case-meta-secondary strong { color: #475569; font-weight: 600; }
+    .portfolio-stack-panel {
+      margin-block: 2rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+    .portfolio-stack-title {
+      margin-bottom: 0.6rem;
+      color: #64748b;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .portfolio-stack-panel .ai-case-meta-secondary { margin-top: 0; }
+    .portfolio-stack-panel .ai-case-meta-secondary + .ai-case-meta-secondary { margin-top: 0.35rem; }
+    .portfolio-case-thumb {
+      display: block;
+      width: 100%;
+      height: 9rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #303030;
+      object-fit: cover;
+    }
+    .video-photo-preview {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1115 / 768;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background-color: #0a0a0a;
+      object-fit: cover;
+    }
+    .video-photo-preview--collage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem;
+    }
+    .video-photo-preview--collage img {
+      display: block;
+      width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .portfolio-full-button { border: 1px solid #404040; }
+    .portfolio-card-details summary::after {
+      content: "+";
+      flex: none;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .portfolio-card-details[open] summary::after { content: "−"; }
+    .libutton {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7px;
+      text-align: center;
+      outline: none;
+      text-decoration: none !important;
+      color: #ffffff !important;
+      width: 200px;
+      height: 32px;
+      background-color: #0a66c2;
+      font-family: "SF Pro Text", Helvetica, sans-serif;
+    }
+    .newsletter-logo {
+      width: 200px;
+      height: 80px;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .hero-portrait {
+      width: 100%;
+      aspect-ratio: 1080 / 988;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 68% 72%, rgba(11, 95, 165, 0.24) 0%, rgba(7, 56, 107, 0.1) 43%, transparent 76%);
+    }
+    .hero-portrait img {
+      display: block;
+      width: 130%;
+      height: 100%;
+      max-width: none;
+      margin-left: -30%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+    .brand-logo-light,
+    .brand-logo-dark {
+      width: 50.6px;
+      height: 50.6px;
+    }
+    .brand-logo-dark { display: none; }
+    html.dark-mode body {
+      background-color: #050505 !important;
+      color: #e5e5e5 !important;
+    }
+    html.dark-mode .ai-strategy-title-label {
+      color: transparent;
+      background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.7) 0%, #82b4db 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html.dark-mode #ai-strategy-portfolio {
+      padding-block: 2rem;
+      background-color: #151515;
+    }
+    html.dark-mode #social-media-portfolio { background-color: #1a1a1a; }
+    html.dark-mode #video-photo-portfolio { background-color: #191919; }
+    html.dark-mode .hero-portrait {
+      background-image: radial-gradient(ellipse at 68% 72%, rgba(11, 95, 165, 0.3) 0%, rgba(7, 56, 107, 0.12) 43%, transparent 76%);
+    }
+    html.dark-mode .brand-logo-light { display: none; }
+    html.dark-mode .brand-logo-dark { display: block; }
+    html.dark-mode [class~="bg-white"],
+    html.dark-mode [class~="bg-white/95"] {
+      background-color: #0a0a0a !important;
+    }
+    html.dark-mode body[class~="bg-white"] {
+      background-color: #050505 !important;
+    }
+    html.dark-mode [class~="bg-slate-50"],
+    html.dark-mode [class~="bg-slate-50/60"] {
+      background-color: #0e0e0e !important;
+    }
+    html.dark-mode [class~="bg-slate-100"] {
+      background-color: #171717 !important;
+    }
+    html.dark-mode [class~="bg-slate-950"] {
+      background-color: #000000 !important;
+    }
+    html.dark-mode [class~="text-slate-950"],
+    html.dark-mode [class~="text-slate-900"] {
+      color: #f5f5f5 !important;
+    }
+    html.dark-mode [class~="text-slate-700"],
+    html.dark-mode [class~="text-slate-600"] {
+      color: #c4c4c4 !important;
+    }
+    html.dark-mode [class~="text-slate-500"],
+    html.dark-mode [class~="text-slate-400"] {
+      color: #8a8a8a !important;
+    }
+    html.dark-mode .ai-case-meta-secondary { color: #a3a3a3; }
+    html.dark-mode .ai-case-meta-secondary strong { color: #d4d4d4; }
+    html.dark-mode .portfolio-stack-panel {
+      border-color: #303030;
+      background-color: #111111;
+    }
+    html.dark-mode .portfolio-stack-title { color: #a3a3a3; }
+    html.dark-mode .video-photo-preview { border-color: #303030; }
+    html.dark-mode [class~="border-slate-200"],
+    html.dark-mode [class~="border-slate-200/80"],
+    html.dark-mode [class~="border-slate-300"] {
+      border-color: #292929 !important;
+    }
+    html.dark-mode [class~="text-indigo-600"] {
+      color: #e5e5e5 !important;
+      background-image: none;
+      -webkit-text-fill-color: #e5e5e5 !important;
+    }
+    html.dark-mode [class~="border-indigo-600"] {
+      border-color: #737373 !important;
+      border-image: linear-gradient(180deg, #737373 0%, #404040 55%, #262626 100%) 1 !important;
+    }
+    html.dark-mode .ai-case-card,
+    html.dark-mode .service-card {
+      border-color: #262626 !important;
+      border-width: 1px;
+    }
+    html.dark-mode .ai-case-card {
+      background-color: #0a0a0a;
+    }
+    html.dark-mode #social-media-portfolio .ai-case-card { background-color: #111111; }
+    html.dark-mode #video-photo-portfolio .ai-case-card { background-color: #101010; }
+    html.dark-mode .ai-case-card:hover,
+    html.dark-mode .ai-case-card:focus-within {
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%);
+      border-color: #07386b !important;
+    }
+    html.dark-mode .ai-case-card:hover [class~="text-indigo-600"],
+    html.dark-mode .ai-case-card:focus-within [class~="text-indigo-600"] {
+      color: #ffffff !important;
+      background-image: none;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+    html.dark-mode a:not([aria-label="Rafael Motafer home"]):hover,
+    html.dark-mode a:not([aria-label="Rafael Motafer home"]):focus-visible,
+    html.dark-mode button:hover,
+    html.dark-mode button:focus-visible,
+    html.dark-mode [role="button"]:hover,
+    html.dark-mode [role="button"]:focus-visible,
+    html.dark-mode summary:hover,
+    html.dark-mode summary:focus-visible,
+    html.dark-mode input[type="button"]:hover,
+    html.dark-mode input[type="button"]:focus-visible,
+    html.dark-mode input[type="submit"]:hover,
+    html.dark-mode input[type="submit"]:focus-visible {
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%) !important;
+      background-color: transparent !important;
+      border-color: #07386b !important;
+    }
+    html.dark-mode .libutton {
+      background-color: #171717;
+    }
+    html.dark-mode .shadow-slate-200\/60 {
+      --tw-shadow-color: rgb(0 0 0 / 0.35);
+    }
+    html.dark-mode #themeToggle .theme-icon-light { display: block; }
+    html.dark-mode #themeToggle .theme-icon-dark { display: none; }
+    html.dark-mode ::selection {
+      background-color: #404040;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center" aria-label="Rafael Motafer home">
+        <img src="images/motafer-branding.png" alt="Motafer branding" class="brand-logo-light object-contain" />
+        <img src="images/motafer-branding-white.png" alt="Motafer branding" class="brand-logo-dark object-contain" />
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-slate-950 transition">About</a>
+        <a href="#services" class="hover:text-slate-950 transition">Consulting</a>
+        <a href="#services" class="hover:text-slate-950 transition">Speaking</a>
+        <a href="#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
+        <a href="#newsletter" class="hover:text-slate-950 transition">Newsletter</a>
+        <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" type="button" class="p-2 border border-slate-200 text-slate-600 transition" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-icon-dark h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="theme-icon-light hidden h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition shadow-sm">
+          Discuss a project
+        </a>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 text-sm font-medium text-slate-700">
+      <a href="#about" class="block py-1">About</a>
+      <a href="#services" class="block py-1">Consulting & Speaking</a>
+      <a href="#ai-strategy-portfolio" class="block py-1">AI Portfolio</a>
+      <a href="#newsletter" class="block py-1">Newsletter</a>
+      <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="block py-1">LinkedIn</a>
+      <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="block py-1 font-bold text-indigo-600">Discuss a project →</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="about" class="pt-12 pb-16 sm:pt-20 sm:pb-24 bg-slate-50 border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Positioning + CTAs + Metrics -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="text-xs font-extrabold uppercase tracking-[0.18em] text-indigo-600">
+          Rafael Motafer · AI Growth Marketing
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-950 leading-[1.08]">
+          The AI <em class="hero-title-word">Marketer</em> consultant <em class="hero-title-word">trusted</em>&nbsp;by <em class="hero-title-word">several</em> clients
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+          I’ve spent 12 + years shaping brands, startups, and teams understand what’s really changing, and what to do about it.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition shadow-sm">
+            Work with Rafael
+          </a>
+          <a href="https://drive.google.com/file/d/1rJ45eDnL3XLws-qgcpG21NQoe_DgmVdJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-sm sm:text-base transition">
+            Download AI for Business Strategy 2027
+          </a>
+        </div>
+
+        <!-- 3 Key Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-200">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-950">12+</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">years in the industry</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-950">100+</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">projects / campaigns led</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-950">15+</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">organisations advised</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Illustrated Portrait -->
+      <div class="lg:col-span-5">
+        <div class="hero-portrait">
+          <img src="images/rafael-illustration.png" alt="Illustrated portrait of Rafael Motafer" />
+        </div>
+      </div>
+    </div>
+
+    <section id="ai-strategy-portfolio" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14" aria-labelledby="ai-strategy-portfolio-title">
+      <h2 id="ai-strategy-portfolio-title" class="flex items-center gap-3 text-3xl sm:text-4xl font-semibold text-slate-950">
+        <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M12 4v4M3 11v5m18-5v5M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg>
+        <span class="ai-strategy-title-label">AI STRATEGY PORTFOLIO</span>
+      </h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+            <span>#1 GEO/AEO</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · REAL ESTATE</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> SEO · GEO/AEO · Search intent · Answer optimization</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="mt-2 text-slate-600">SEO tailored for AI answers, with two clients ranking at the top of ChatGPT and Gemini.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">I focused on high-intent questions because prospective customers increasingly use AI tools to compare options; clear answers and topical authority can help clients get discovered.</p>
+          </details>
+          <a href="#newsletter" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Read the newsletter →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-13 4 7 3-4 6 10H2Z"/><path d="m9 6 2 4"/></svg>
+            <span>Germany Hiking</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Web development · Vibe coding</p>
+          <p class="ai-case-meta-secondary"><strong>Tech stack:</strong> HTML · CSS · JavaScript · Supabase</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="mt-2 text-slate-600">An AI-powered hiking platform, built one idea at a time.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">To make the product testable early, I chose AI-assisted prototyping and an iterative, one-idea-at-a-time build.</p>
+          </details>
+          <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the website →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2 6 6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m19 3 .7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3Z"/></svg>
+            <span>CAIA Rebranding</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Brand strategy · Positioning · Brand voice</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="mt-2 text-slate-600">A new identity and brand voice for the Dresden-based agency.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because a Dresden relocation agency needs a clear, location-specific identity, I aligned its positioning, visuals and brand voice around its expertise.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/relocation-services-dresden/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 8h18M7 12h4m-4 4h10"/></svg>
+            <span>CAIA Landing Page</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Focus:</strong> Paid campaigns · Ads funnel</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversion strategy · Landing page optimization</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="mt-2 text-slate-600">An acquisition landing page for Asian professionals in the semiconductor industry.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because Asian semiconductor professionals have specific relocation questions, I paired a focused value proposition with a direct conversion path.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12h-9l-5 4v-4H4V5Z"/><circle cx="9" cy="11" r=".7"/><circle cx="12" cy="11" r=".7"/><circle cx="15" cy="11" r=".7"/></svg>
+            <span>WhatsApp Lead Agent</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversational AI · Lead qualification · Workflow design</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
+          <p class="mt-2 text-slate-600">A planned agent to qualify leads and route them directly to the business owners.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">To reduce friction in lead response, this concept focuses on qualifying enquiries in WhatsApp and routing high-intent leads to the owners.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Trail Curator</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> AI agent design · Route discovery · Transit filters</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
+          <p class="mt-2 text-slate-600">An agent for routes covered by the Deutschlandticket, currently in development.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because Deutschlandticket access is central to practical route planning, I designed the agent to surface trails that fit real travel requirements.</p>
+          </details>
+          <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Explore Germany Hiking →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5m-9 5h5m-5 4h5"/></svg>
+            <span>SEO/GEO Content Agent</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prompts · SEO · GEO · AEO · AI agents</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
+          <p class="mt-2 text-slate-600">An organic content agent for Germany Hiking, currently in development.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because organic discovery matters for trip planning, I designed the agent around hikers’ search intent and clear answers for both traditional and AI search.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 7.5 10.7 16m4.6 0L17 7.5M8 6h8"/></svg>
+            <span>Silicon Saxony Outreach Pipeline</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prospect research · Lead generation · Personalized outreach · Multi-agent workflow</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
+          <p class="mt-2 text-slate-600">Three agents map connections, find a relevant angle, and write cold emails.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Since generic outreach is easy to ignore, I designed a workflow to find relevant connections, identify a reason to engage, and personalize each email.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+        </article>
+      </div>
+    </section>
+
+    <details id="social-media-portfolio" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+      <summary class="flex cursor-pointer items-center gap-3 text-3xl sm:text-4xl font-semibold text-slate-950">
+        <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 21h8m-4-4v4M8 9h.01M12 9h.01M16 9h.01"/></svg>
+        <span class="ai-strategy-title-label">SOCIAL MEDIA</span>
+      </summary>
+      <div class="portfolio-stack-panel">
+        <p class="portfolio-stack-title">Tech stack</p>
+        <p class="ai-case-meta-secondary"><strong>Creative tools:</strong> Adobe Creative Suite · Photoshop · Lightroom · Premiere Pro · Adobe Express · Canva</p>
+        <p class="ai-case-meta-secondary"><strong>Project management:</strong> Trello · Asana · Notion · HubSpot</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="portfolio-case-thumb" src="images/social-caia-relocation.jpg" alt="CAIA Relocation social media portfolio preview" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9H3z"/><path d="M9 20v-6h6v6"/></svg>
+            <span>Relocation</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">CAIA Relocation · Dresden · 2026–Present</p>
+          <p class="mt-2 text-slate-600">B2B and B2C content strategy across social channels, supported by traditional SEO and GEO/AEO.</p>
+          <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Responsibilities</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
+              <li>Develop structured content plans for Instagram, Facebook and LinkedIn.</li>
+              <li>Coordinate topics and publishing with cross-functional teams, shaping clear visual stories.</li>
+              <li>Improve visibility in search engines and AI-generated answers using SEO and GEO/AEO.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="portfolio-case-thumb" src="images/social-your-home-berlin.jpg" alt="Your Home Berlin social media portfolio preview" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h16v17M8 8h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2M2 21h20"/></svg>
+            <span>Real Estate</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Your Home Berlin · 2025–2026</p>
+          <p class="mt-2 text-slate-600">Lead digital strategy, visual assets and channel operations for a Berlin real-estate agency.</p>
+          <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Responsibilities</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
+              <li>Direct and standardize property photoshoots to maintain a consistent brand aesthetic.</li>
+              <li>Manage Instagram and TikTok content to increase engagement and visibility.</li>
+              <li>Write weekly market updates, maintain listings and design monthly client newsletters.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="portfolio-case-thumb" src="images/social-eco-travel.jpg" alt="Urbanature Travel social media portfolio preview" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+            <span>Eco Travel</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Urbanature Travel · 2023–2024</p>
+          <p class="mt-2 text-slate-600">Built the social media function and content and advertising strategy, with product and user-experience advice.</p>
+          <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results & targets</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
+              <li>Social media engagement increased 70% through a targeted content strategy.</li>
+              <li>Following grew 35% within three months through organic campaigns.</li>
+              <li>Website traffic increased 20% through B2B/B2C hybrid campaigns.</li>
+              <li>Quarterly target: launch at least two innovative travel experiences.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="portfolio-case-thumb" src="images/social-camed-insurance.jpg" alt="Camed Insurance social media portfolio preview" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v8m-4-4h8"/></svg>
+            <span>Health Insurance</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Camed Insurance · 2014–2019</p>
+          <p class="mt-2 text-slate-600">Built the social media department and customer-service strategy, and led development for a web marketplace and mobile app.</p>
+          <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results & service targets</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
+              <li>Social media engagement increased 56% through a targeted content strategy.</li>
+              <li>Following grew 80% in 12 months through organic and paid campaigns.</li>
+              <li>Website traffic from social referrals increased 46%.</li>
+              <li>Service targets: respond to stakeholder concerns within 24–48 hours and maintain at least 85% positive sentiment.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="portfolio-case-thumb" src="images/social-saladex.jpg" alt="Saladex social media portfolio preview" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+            <span>Food & Lifestyle</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Saladex Delivery · 2016–2017</p>
+          <p class="mt-2 text-slate-600">Created content and design, copywriting, advertising and event strategies, supported by reporting and database-driven remarketing.</p>
+          <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results & operational focus</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
+              <li>Social media impressions increased 65% through a targeted content strategy.</li>
+              <li>Following grew 15% within three months through organic campaigns.</li>
+              <li>Sales increased 20% within 12 months.</li>
+              <li>Operational focus: meet or exceed defined targets and SLAs.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="portfolio-case-thumb" src="images/social-unifanor.jpg" alt="Unifanor social media portfolio preview" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            <span>Education</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Unifanor · Adtalem Education · 2017</p>
+          <p class="mt-2 text-slate-600">Advised on content, design and copywriting, and collaborated on customer-service SLA monitoring.</p>
+          <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results & targets</summary>
+            <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
+              <li>Social media engagement increased 27% through a targeted content strategy.</li>
+              <li>Website traffic from social referrals increased 20%.</li>
+              <li>Quarterly targets: at least 80% OKR completion and 90% of key results meeting or exceeding targets.</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+      <div class="mt-8 flex justify-center">
+        <a href="https://motafer.my.canva.site/" target="_blank" rel="noopener noreferrer" class="portfolio-full-button inline-flex items-center bg-slate-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-indigo-700">
+          View full portfolio →
+        </a>
+      </div>
+    </details>
+
+    <details id="video-photo-portfolio" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+      <summary class="flex cursor-pointer items-center gap-3 text-3xl sm:text-4xl font-semibold text-slate-950">
+        <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="m10 10 5 3-5 3zM8 3h8"/></svg>
+        <span class="ai-strategy-title-label">VIDEO AND PHOTO</span>
+      </summary>
+      <div class="portfolio-stack-panel">
+        <p class="portfolio-stack-title">Tech stack</p>
+        <p class="ai-case-meta-secondary"><strong>Creative tools:</strong> Adobe Creative Suite · Photoshop · Lightroom · Premiere Pro · Adobe Express · Canva</p>
+        <p class="ai-case-meta-secondary"><strong>Project management:</strong> Trello · Asana · Notion · HubSpot</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="ai-case-card border border-slate-200 p-6">
+          <img class="video-photo-preview" src="images/video-photo-real-estate.jpg" alt="Real estate photography collage showing bright apartment interiors" loading="lazy" decoding="async">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v14H3z"/><path d="m3 7 3-4h12l3 4M8 7l2-4m4 4 2-4"/></svg>
+            <span>Real Estate Photography</span>
+          </h3>
+          <p class="mt-2 text-slate-600">Photography portfolio for real estate.</p>
+          <a href="https://motaferbranding.myportfolio.com/real-estate-photography" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View photography portfolio →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <div class="video-photo-preview video-photo-preview--collage" role="group" aria-label="Video portfolio preview stills">
+            <img src="images/video-reel-dresden.jpg" alt="Video still from the Dresden relocation reel" loading="lazy" decoding="async">
+            <img src="images/video-reel-coast.jpg" alt="Video still from a coastal hiking reel" loading="lazy" decoding="async">
+            <img src="images/video-reel-train.jpg" alt="Video still from a Germany train travel reel" loading="lazy" decoding="async">
+          </div>
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3zM7 2h10"/></svg>
+            <span>Video Reels, TikTok & YouTube</span>
+          </h3>
+          <p class="mt-2 text-slate-600">Video portfolio for Reels, TikTok and YouTube.</p>
+          <a href="https://sites.google.com/view/portfoliovideorafaelmotafer/home" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View video portfolio →</a>
+        </article>
+      </div>
+    </details>
+
+    <!-- PREVIOUS CLIENTS BAR -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 pt-8 border-t border-slate-200/80">
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-5">
+        Previous clients & partners
+      </p>
+      <a href="https://motafer.my.canva.site/" target="_blank" rel="noopener noreferrer" class="inline-block text-sm font-bold text-indigo-600 hover:text-indigo-800 transition mb-5">
+        View full portfolio →
+      </a>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center text-slate-400 font-extrabold text-lg tracking-tight">
+        <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer">Caia Relocation</a>
+        <span>Your Home Berlin</span>
+        <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer">Germany Hiking</a>
+        <a href="https://www.instagram.com/raf_tours/reels/" target="_blank" rel="noopener noreferrer">Raf Tours</a>
+        <a href="https://urbanaturetravel.com/" target="_blank" rel="noopener noreferrer">Urbanature Travel</a>
+        <a href="https://rivierabarcrawltours.com/" target="_blank" rel="noopener noreferrer">Riviera Bar Crawl</a>
+        <a href="https://www.camed.com.br/" target="_blank" rel="noopener noreferrer">Camed Saude</a>
+        <a href="https://activox.com.br/" target="_blank" rel="noopener noreferrer">Activox</a>
+        <a href="https://saladex.com.br/saladex" target="_blank" rel="noopener noreferrer">Saladex</a>
+        <a href="https://www.instagram.com/deliverymenu/?hl=en" target="_blank" rel="noopener noreferrer">Delivery Menu</a>
+        <span>Duo Blindagens</span>
+        <span>Unifanor</span>
+        <a href="https://www.facebook.com/AmberEyeAgency/" target="_blank" rel="noopener noreferrer">Ambereye</a>
+        <a href="https://www.instagram.com/stronyinternetowewirlandii/" target="_blank" rel="noopener noreferrer">Polska Agency</a>
+        <a href="https://coca-cola-femsa.com.br/" target="_blank" rel="noopener noreferrer">FEMSA Coca Cola Brasil</a>
+        <a href="https://www.linkedin.com/company/adtalemglobaleducation/posts/" target="_blank" rel="noopener noreferrer">Adtalem Education</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE REASONS TO GET IN TOUCH (SERVICES HUB) -->
+  <section id="services" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Work with Rafael</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-2">Reasons to get in touch</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" data-enquiry="Consulting" class="service-card group p-6 rounded-2xl border border-slate-200 hover:border-slate-950 bg-white hover:bg-slate-50/60 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Consulting</span>
+            <h3 class="text-xl font-extrabold text-slate-950 mt-2">Core Consulting Service</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Hands-on strategy, audits, and execution trusted by ambitious brands and founders.
+            </p>
+          </div>
+          <div class="mt-6 font-bold text-sm text-slate-950 group-hover:translate-x-1 transition-transform">
+            Discuss consulting →
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="mailto:motafer353@gmail.com" data-enquiry="Speaking" class="service-card group p-6 rounded-2xl border border-slate-200 hover:border-slate-950 bg-white hover:bg-slate-50/60 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Speaking</span>
+            <h3 class="text-xl font-extrabold text-slate-950 mt-2">Keynotes & workshops</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Actionable, zero-fluff talks and internal team workshops on AI, Growth, Paid Media, and Marketing Strategy.
+            </p>
+          </div>
+          <div class="mt-6 font-bold text-sm text-slate-950 group-hover:translate-x-1 transition-transform">
+            Book for an event →
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="mailto:motafer353@gmail.com" data-enquiry="Media / press" class="service-card group p-6 rounded-2xl border border-slate-200 hover:border-slate-950 bg-white hover:bg-slate-50/60 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Media</span>
+            <h3 class="text-xl font-extrabold text-slate-950 mt-2">For journalists & podcasts</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Fast, quotable commentary and clear analysis on industry shifts and digital trends.
+            </p>
+          </div>
+          <div class="mt-6 font-bold text-sm text-slate-950 group-hover:translate-x-1 transition-transform">
+            Request commentary →
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" class="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">Newsletter</h2>
+      <div class="flex flex-col items-center gap-3">
+        <img src="images/smooth-moves-newsletter.png" alt="Smooth Moves" class="newsletter-logo" />
+        <a class="libutton" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7434384921265106944" target="_blank" rel="noopener noreferrer">Subscribe on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <nav aria-label="Footer" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap gap-6 text-sm font-medium text-slate-600">
+      <a href="#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
+      <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
+    </nav>
+  </footer>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      document.documentElement.classList.remove("dark-mode");
+    }
+
+    function updateThemeToggle() {
+      const isDarkMode = document.documentElement.classList.contains("dark-mode");
+      const label = isDarkMode ? "Switch to light mode" : "Switch to dark mode";
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+      themeToggle.title = label;
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDarkMode = document.documentElement.classList.toggle("dark-mode");
+      localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+      updateThemeToggle();
+    });
+
+    updateThemeToggle();
+  </script>
+</body>
+</html>
