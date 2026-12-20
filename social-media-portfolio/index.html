@@ -381,23 +381,13 @@
 </head>
 <body class="bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
 
-  <!-- HEADER / NAVBAR -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center" aria-label="Rafael Motafer home">
+      <div class="flex items-center">
         <img src="../images/motafer-branding.png" alt="Motafer branding" class="brand-logo-light object-contain" />
         <img src="../images/motafer-branding-white.png" alt="Motafer branding" class="brand-logo-dark object-contain" />
-      </a>
-
-      <!-- Desktop Menu -->
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
-        <a href="#about" class="hover:text-slate-950 transition">About</a>
-        <a href="#services" class="hover:text-slate-950 transition">Consulting</a>
-        <a href="../ai-portfolio/#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
-        <a href="#social-media-portfolio" class="hover:text-slate-950 transition">Social, Photo &amp; Video</a>
-        <a href="#newsletter" class="hover:text-slate-950 transition">Newsletter</a>
-        <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
-      </nav>
+      </div>
 
       <div class="flex items-center gap-3">
         <button id="themeToggle" type="button" class="p-2 border border-slate-200 text-slate-600 transition" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -407,21 +397,7 @@
         <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition shadow-sm">
           Discuss a project
         </a>
-        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Open menu">
-          ☰
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 text-sm font-medium text-slate-700">
-      <a href="#about" class="block py-1">About</a>
-      <a href="#services" class="block py-1">Consulting &amp; Speaking</a>
-      <a href="../ai-portfolio/#ai-strategy-portfolio" class="block py-1">AI Portfolio</a>
-      <a href="#social-media-portfolio" class="block py-1">Social, Photo &amp; Video</a>
-      <a href="#newsletter" class="block py-1">Newsletter</a>
-      <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="block py-1">LinkedIn</a>
-      <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="block py-1 font-bold text-indigo-600">Discuss a project →</a>
     </div>
   </header>
 
@@ -578,11 +554,6 @@
           </details>
         </article>
       </div>
-      <div class="mt-8 flex justify-center">
-        <a href="https://motafer.my.canva.site/" target="_blank" rel="noopener noreferrer" class="portfolio-full-button inline-flex items-center bg-slate-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-indigo-700">
-          View full portfolio →
-        </a>
-      </div>
     </details>
 
     <details id="video-photo-portfolio" data-persona="photo" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
@@ -674,23 +645,12 @@
   </section>
 
   <footer class="border-t border-slate-200 bg-white">
-    <nav aria-label="Footer" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap gap-6 text-sm font-medium text-slate-600">
-      <a href="../index.html#about" class="hover:text-slate-950 transition">All work</a>
-      <a href="../ai-portfolio/#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
-      <a href="#social-media-portfolio" class="hover:text-slate-950 transition">Social, Photo &amp; Video</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm font-medium text-slate-600">
       <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
-    </nav>
+    </div>
   </footer>
 
   <script>
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("hidden") === false;
-      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-      mobileMenuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    });
-
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "light") document.documentElement.classList.remove("dark-mode");

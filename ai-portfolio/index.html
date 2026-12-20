@@ -161,6 +161,56 @@
       border-color: #7c3aed;
       color: #7c3aed;
     }
+    .ai-process {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+    .ai-process-steps {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+    .ai-process-step { min-width: 0; }
+    .ai-process-step-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      color: #0f172a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .ai-process-step-title svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      flex: none;
+      margin-top: 0.05rem;
+      color: #15803d;
+    }
+    .ai-process-step p {
+      margin: 0.35rem 0 0;
+      color: #475569;
+      font-size: 0.73rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    @media (min-width: 1024px) {
+      .ai-process-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+    }
+    html.dark-mode .ai-process {
+      border-color: #303030;
+      background-color: #111111;
+    }
+    html.dark-mode .ai-process-step-title { color: #f5f5f5; }
+    html.dark-mode .ai-process-step-title svg { color: #4ade80; }
+    html.dark-mode .ai-process-step p { color: #c4c4c4; }
     .portfolio-stack-panel {
       margin-block: 2rem;
       padding: 1rem 1.25rem;
@@ -381,23 +431,13 @@
 </head>
 <body class="bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
 
-  <!-- HEADER / NAVBAR -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html#about" class="flex items-center" aria-label="Rafael Motafer home">
+      <div class="flex items-center">
         <img src="../images/motafer-branding.png" alt="Motafer branding" class="brand-logo-light object-contain" />
         <img src="../images/motafer-branding-white.png" alt="Motafer branding" class="brand-logo-dark object-contain" />
-      </a>
-
-      <!-- Desktop Menu -->
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
-        <a href="../index.html#about" class="hover:text-slate-950 transition">About</a>
-        <a href="#services" class="hover:text-slate-950 transition">Consulting</a>
-        <a href="../ai-portfolio/#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
-        <a href="../social-media-portfolio/#social-media-portfolio" class="hover:text-slate-950 transition">Social, Photo &amp; Video</a>
-        <a href="#newsletter" class="hover:text-slate-950 transition">Newsletter</a>
-        <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
-      </nav>
+      </div>
 
       <div class="flex items-center gap-3">
         <button id="themeToggle" type="button" class="p-2 border border-slate-200 text-slate-600 transition" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -407,21 +447,7 @@
         <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition shadow-sm">
           Discuss a project
         </a>
-        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Open menu">
-          ☰
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 text-sm font-medium text-slate-700">
-      <a href="../index.html#about" class="block py-1">About</a>
-      <a href="#services" class="block py-1">Consulting &amp; Speaking</a>
-      <a href="../ai-portfolio/#ai-strategy-portfolio" class="block py-1">AI Portfolio</a>
-      <a href="../social-media-portfolio/#social-media-portfolio" class="block py-1">Social, Photo &amp; Video</a>
-      <a href="#newsletter" class="block py-1">Newsletter</a>
-      <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="block py-1">LinkedIn</a>
-      <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="block py-1 font-bold text-indigo-600">Discuss a project →</a>
     </div>
   </header>
 
@@ -471,9 +497,10 @@
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
-            <span>#1 GEO/AEO</span>
+            <span>Number 1 GEO and AEO</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · REAL ESTATE</p>
+          <span class="status-badge status-badge--live">Live</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> SEO · GEO/AEO · Search intent · Answer optimization</p>
           <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code</p>
           <p class="mt-2 text-slate-600">SEO tailored for AI answers, with two clients ranking at the top of ChatGPT and Gemini.</p>
@@ -481,7 +508,23 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">I focused on high-intent questions because prospective customers increasingly use AI tools to compare options; clear answers and topical authority can help clients get discovered.</p>
           </details>
-          <a href="../index.html#newsletter" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Read the newsletter →</a>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="4.5"/><path d="m11 11.5 3.2 3.2M16 4h5m-2.5 0v3M16 7h5"/><rect x="15" y="10" width="6" height="4" rx="1"/><path d="M18 14v4m-3 0h6"/></svg><span>Audit and structure</span></h5>
+                <p>Mapped high intent keywords and questions, then fixed site structure, FAQ fields and WordPress plugins.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="1"/><path d="M7 2v4m6-4v4M3 9h14m-10 4h5m-5 3h3m5 3 5-5 2 2-5 5-3 1z"/></svg><span>Publish every week</span></h5>
+                <p>One article a week, cross posted to LinkedIn, Reddit and the blog, with paid support for awareness topics.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="12" r="8"/><path d="M10 15V9l-2 2m2-2 2 2m4 7 2-3 2 1 2-5"/></svg><span>Measure and climb</span></h5>
+                <p>Checked Google and AI answers weekly, rising to number 1 and holding it for months.</p>
+              </div>
+            </div>
+          </details>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -489,13 +532,31 @@
             <span>Germany Hiking</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Web development · Vibe coding</p>
           <p class="ai-case-meta-secondary"><strong>Tech stack:</strong> HTML · CSS · JavaScript · Supabase</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> Claude · VS Code · Supabase</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> Lovable · Supabase · VS Code</p>
           <p class="mt-2 text-slate-600">An AI-powered hiking platform, built one idea at a time.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">To make the product testable early, I chose AI-assisted prototyping and an iterative, one-idea-at-a-time build.</p>
+          </details>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="11" r="2"/><circle cx="18" cy="11" r="2"/><path d="M2 19c.8-2 2.2-3 4-3m12 0c1.8 0 3.2 1 4 3M12 3.5C10 3.5 8.5 5 8.5 7c0 2.5 3.5 5.5 3.5 5.5s3.5-3 3.5-5.5c0-2-1.5-3.5-3.5-3.5Z"/><circle cx="12" cy="7" r="1"/><path d="m3 21 5-5 3 3 3-4 7 6"/></svg><span>Start from the community</span></h5>
+                <p>Independent guides in one aggregator, so hikers stop searching across many platforms.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="18" rx="1"/><path d="M4 7h3M4 10h3m-3 3h2m4-2h2m-1-2 2 2-2 2"/><rect x="14" y="4" width="8" height="15" rx="1"/><path d="M14 8h8m-6-2h.01"/></svg><span>Research, then build</span></h5>
+                <p>Studied design and UI references, built with Lovable, Supabase and structured data, refined in VS Code and CSS.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-12 4 6 3-4 6 10H2Z"/><path d="M9 7V3h5l2 2-2 2h-5m-6 12 4-3 3 2 2-2 3 2-3 3-3-1-2 2-4-3Z"/></svg><span>Launch and partner</span></h5>
+                <p>Launched at the end of October, now live with two fixed guide partners.</p>
+              </div>
+            </div>
           </details>
           <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the website →</a>
         </article>
@@ -505,12 +566,30 @@
             <span>CAIA Rebranding</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Brand strategy · Positioning · Brand voice</p>
           <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Canva</p>
           <p class="mt-2 text-slate-600">A new identity and brand voice for the Dresden-based agency.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because a Dresden relocation agency needs a clear, location-specific identity, I aligned its positioning, visuals and brand voice around its expertise.</p>
+          </details>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="11" height="18" rx="1" opacity="0.4"/><path d="M8 8h4m-4 3h3m2 1s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4Z"/><circle cx="18" cy="12" r="1.5"/></svg><span>Diagnose the page</span></h5>
+                <p>The old page had little colour and weak appeal for a premium relocation service.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.5-3.3 1.2 1.2 0 0 1 .9-2h1.2A3.9 3.9 0 0 0 21 11.8C21 6.9 17 3 12 3Z"/><path d="m8 12 2-2 2 2v3H8zM15 8h.01M18 10h.01M7 7h.01"/></svg><span>Rebuild identity and UI</span></h5>
+                <p>New colour system, clearer interface and services with a human, local voice.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="1"/><path d="M7 2v4m6-4v4M3 9h14m-10 4h5"/><circle cx="19" cy="16" r="2"/><path d="M21 16h2m-1 0v2"/></svg><span>Use it as the platform</span></h5>
+                <p>Encouraging early access response, now the base for CAIA communication into 2027.</p>
+              </div>
+            </div>
           </details>
           <a href="https://caiarelocation.com/home/relocation-services-dresden/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the Dresden relocation services page →</a>
         </article>
@@ -520,13 +599,31 @@
             <span>CAIA Landing Page</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
           <p class="ai-case-meta-secondary"><strong>Focus:</strong> Paid campaigns · Ads funnel</p>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversion strategy · Landing page optimization</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> VS Code · WordPress · GitHub</p>
           <p class="mt-2 text-slate-600">An acquisition landing page for Asian professionals in the semiconductor industry.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because Asian semiconductor professionals have specific relocation questions, I paired a focused value proposition with a direct conversion path.</p>
+          </details>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g opacity="0.45"><path d="m2 12 5-5 5 5v8H2zM3 12h8"/></g><path d="m12 12 5-5 5 5v8h-8v-8m3 8v-5h3v5"/></svg><span>Name the difference</span></h5>
+                <p>The page leads with human support and local differentiation from other providers.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5-5 7 5 7m10-14 5 7-5 7M14 4l-4 16"/><path d="M14 8V5a2 2 0 0 1 4 0v3m-5 0h6v4a3 3 0 0 1-6 0V8Z"/></svg><span>Build fast, integrate clean</span></h5>
+                <p>Prompt built in VS Code, connected to WordPress with plugins and GitHub versioning.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h11l-4 5v4l-3 2V9L2 4Z"/><path d="M14 10h8v8h-5l-3 3v-3h-1"/><path d="M16 13h4"/></svg><span>Prepare the funnel</span></h5>
+                <p>Landing ready for the January paid campaign and to qualify interest before contact.</p>
+              </div>
+            </div>
           </details>
           <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the semiconductor acquisition landing page →</a>
         </article>
@@ -536,15 +633,32 @@
             <span>WhatsApp Lead Agent</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
-          <span class="status-badge status-badge--concept">Concept / Prototype</span>
+          <span class="status-badge status-badge--concept">Concept</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversational AI · Lead qualification · Workflow design</p>
           <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · WhatsApp · Muse</p>
           <p class="mt-2 text-slate-600">A planned agent to qualify leads and route them directly to the business owners.</p>
+          <p class="ai-case-meta-secondary"><strong>Approval:</strong> Pending owner approval.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">To reduce friction in lead response, this concept focuses on qualifying enquiries in WhatsApp and routing high-intent leads to the owners.</p>
           </details>
-          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View the WhatsApp lead agent concept →</a>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="12" r="8"/><circle cx="10" cy="12" r="4"/><circle cx="10" cy="12" r="1"/><circle cx="18" cy="7" r="2"/><path d="m17 18 2 2 4-5"/></svg><span>Define the right profile</span></h5>
+                <p>People with a job and relocation need, not only job seekers or house hunters.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h12v9H8l-4 3v-3H3zM11 14h10v7h-6l-3 2v-2h-1"/><path d="M6 8h6m2 9h2"/><path d="m17 5 4 4m-4 0 4-4"/></svg><span>Filter in conversation</span></h5>
+                <p>Short WhatsApp questions collect profile, timing and need before a human takes over.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11v9H8l-5 3V5Z"/><path d="M14 9h6m-2-2 2 2-2 2"/><circle cx="18" cy="17" r="2"/><path d="M20 17h2m-1 0v2"/></svg><span>Route qualified leads</span></h5>
+                <p>High intent enquiries go to the owners, the rest receive useful guidance.</p>
+              </div>
+            </div>
+          </details>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -560,12 +674,29 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because Deutschlandticket access is central to practical route planning, I designed the agent to surface trails that fit real travel requirements.</p>
           </details>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2-5 5 0 4 5 10 5 10s5-6 5-10c0-3-2-5-5-5Z"/><circle cx="12" cy="8" r="1.5"/><path d="m2 21 5-5 3 3 3-5 3 3 2-2 4 6"/></svg><span>Focus the regions</span></h5>
+                <p>Prioritise strong trail areas with practical Deutschlandticket access.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="8"/><path d="m8 6 2 6-5 3 3-5 6-2-6-2Z"/><path d="M16 5h6v15h-6m2-11h2m-2 4h2m-2 4h2"/></svg><span>Curate from sources</span></h5>
+                <p>Checks public sources and trail platforms such as Komoot and AllTrails for route quality.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><path d="M2 14c.5-2 2-3 4-3s3.5 1 4 3m-1 2c.5-2 1.5-3 3-3s2.5 1 3 3m1-2c.5-2 2-3 4-3s3.5 1 4 3M4 21c4-5 8-5 12 0m-4 0c2-3 4-3 7 0"/></svg><span>Offer solo or group</span></h5>
+                <p>Hikers can join a group hike or follow a curated route alone.</p>
+              </div>
+            </div>
+          </details>
           <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Explore Germany Hiking →</a>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5m-9 5h5m-5 4h5"/></svg>
-            <span>SEO/GEO Content Agent</span>
+            <span>SEO and GEO Content Agent</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
           <span class="status-badge status-badge--live">Live</span>
@@ -575,6 +706,23 @@
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because organic discovery matters for trip planning, I designed the agent around hikers’ search intent and clear answers for both traditional and AI search.</p>
+          </details>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M5 8h9"/><circle cx="17" cy="10" r="2.5"/><path d="m19 12 2 2m-8 6h6m-3-4v4m-8-7 2-2 2 2m-2-2v4"/></svg><span>Find search intent</span></h5>
+                <p>Maps hiking questions people ask Google and AI assistants.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM15 3v5h4"/><path d="M8 11h8m-8 3h8m-8 3h5"/><circle cx="7" cy="11" r=".5"/><circle cx="7" cy="14" r=".5"/><circle cx="7" cy="17" r=".5"/></svg><span>Structure the answer</span></h5>
+                <p>Content with clear headings and facts that AI systems can cite.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="12" r="2"/><path d="m13 15 3-3 2 1 4-6m-4 0h4v4"/></svg><span>Improve visibility</span></h5>
+                <p>Pages updated from performance signals to grow organic discovery.</p>
+              </div>
+            </div>
           </details>
           <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the Germany Hiking website →</a>
         </article>
@@ -588,11 +736,28 @@
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prospect research · Lead generation · Personalized outreach · Multi-agent workflow</p>
           <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · VS Code</p>
           <p class="mt-2 text-slate-600">Three agents map connections, find a relevant angle, and write cold emails.</p>
+          <p class="ai-case-meta-secondary"><strong>Sending:</strong> Nothing is sent automatically.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Since generic outreach is easy to ignore, I designed a workflow to find relevant connections, identify a reason to engage, and personalize each email.</p>
           </details>
-          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View the Silicon Saxony outreach pipeline →</a>
+          <details class="ai-case-strategy ai-process mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
+            <div class="ai-process-steps">
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 10h4v4h-4zM10 2v5m4-5v5M10 17v5m4-5v5M2 10h5m-5 4h5m10-4h5m-5 4h5"/><circle cx="4" cy="4" r="1.5"/><circle cx="20" cy="4" r="1.5"/><path d="m5 5 3 3m11-3-3 3"/></svg><span>Map key contacts</span></h5>
+                <p>Identifies relevant people and connectors in the Silicon Saxony region.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12v9H8l-4 3v-3H3z"/><circle cx="10" cy="9" r="3"/><path d="m12.2 11.2 2 2m-8-5h.01m2 0h.01"/></svg><span>Find the angle</span></h5>
+                <p>Finds a specific, personal reason to approach each contact.</p>
+              </div>
+              <div class="ai-process-step">
+                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="14" rx="1"/><path d="m3 7 7 5 7-5m-14 10 5-4"/><circle cx="18" cy="16" r="4"/><path d="m16.5 16 1 1 2-2"/></svg><span>Write, human approves</span></h5>
+                <p>Cold email drafted from the angle, reviewed and sent by a person.</p>
+              </div>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -636,23 +801,12 @@
   </section>
 
   <footer class="border-t border-slate-200 bg-white">
-    <nav aria-label="Footer" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap gap-6 text-sm font-medium text-slate-600">
-      <a href="../index.html#about" class="hover:text-slate-950 transition">All work</a>
-      <a href="../ai-portfolio/#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
-      <a href="../social-media-portfolio/#social-media-portfolio" class="hover:text-slate-950 transition">Social, Photo &amp; Video</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm font-medium text-slate-600">
       <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
-    </nav>
+    </div>
   </footer>
 
   <script>
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = mobileMenu.classList.toggle("hidden") === false;
-      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-      mobileMenuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    });
-
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "light") document.documentElement.classList.remove("dark-mode");
