@@ -177,19 +177,19 @@
     .ai-process-step-title {
       display: flex;
       align-items: flex-start;
-      gap: 0.45rem;
+      gap: 0.6rem;
       color: #0f172a;
       font-size: 0.76rem;
       font-weight: 800;
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
-    .ai-process-step-title svg {
-      width: 1.1rem;
-      height: 1.1rem;
+    .ai-process-step-number {
       flex: none;
-      margin-top: 0.05rem;
+      margin-top: -0.15rem;
       color: #15803d;
+      font-size: 1.5rem;
+      line-height: 1;
     }
     .ai-process-step p {
       margin: 0.35rem 0 0;
@@ -209,7 +209,7 @@
       background-color: #111111;
     }
     html.dark-mode .ai-process-step-title { color: #f5f5f5; }
-    html.dark-mode .ai-process-step-title svg { color: #4ade80; }
+    html.dark-mode .ai-process-step-number { color: #4ade80; }
     html.dark-mode .ai-process-step p { color: #c4c4c4; }
     .portfolio-stack-panel {
       margin-block: 2rem;
@@ -543,15 +543,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="8" r="4.5"/><path d="m11 11.5 3.2 3.2M16 4h5m-2.5 0v3M16 7h5"/><rect x="15" y="10" width="6" height="4" rx="1"/><path d="M18 14v4m-3 0h6"/></svg><span>Audit and structure</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Audit and structure</span></h5>
                 <p>Mapped high intent keywords and questions, then fixed site structure, FAQ fields and WordPress plugins.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="1"/><path d="M7 2v4m6-4v4M3 9h14m-10 4h5m-5 3h3m5 3 5-5 2 2-5 5-3 1z"/></svg><span>Publish every week</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Publish every week</span></h5>
                 <p>One article a week, cross posted to LinkedIn, Reddit and the blog, with paid support for awareness topics.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="12" r="8"/><path d="M10 15V9l-2 2m2-2 2 2m4 7 2-3 2 1 2-5"/></svg><span>Measure and climb</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Measure and climb</span></h5>
                 <p>Checked Google and AI answers weekly, rising to number 1 and holding it for months.</p>
               </div>
             </div>
@@ -576,15 +576,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="11" r="2"/><circle cx="18" cy="11" r="2"/><path d="M2 19c.8-2 2.2-3 4-3m12 0c1.8 0 3.2 1 4 3M12 3.5C10 3.5 8.5 5 8.5 7c0 2.5 3.5 5.5 3.5 5.5s3.5-3 3.5-5.5c0-2-1.5-3.5-3.5-3.5Z"/><circle cx="12" cy="7" r="1"/><path d="m3 21 5-5 3 3 3-4 7 6"/></svg><span>Start from the community</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Start from the community</span></h5>
                 <p>Independent guides in one aggregator, so hikers stop searching across many platforms.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="7" height="18" rx="1"/><path d="M4 7h3M4 10h3m-3 3h2m4-2h2m-1-2 2 2-2 2"/><rect x="14" y="4" width="8" height="15" rx="1"/><path d="M14 8h8m-6-2h.01"/></svg><span>Research, then build</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Research, then build</span></h5>
                 <p>Studied design and UI references, built with Lovable, Supabase and structured data, refined in VS Code and CSS.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-12 4 6 3-4 6 10H2Z"/><path d="M9 7V3h5l2 2-2 2h-5m-6 12 4-3 3 2 2-2 3 2-3 3-3-1-2 2-4-3Z"/></svg><span>Launch and partner</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Launch and partner</span></h5>
                 <p>Launched at the end of October, now live with two fixed guide partners.</p>
               </div>
             </div>
@@ -609,15 +609,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="11" height="18" rx="1" opacity="0.4"/><path d="M8 8h4m-4 3h3m2 1s2-4 5-4 5 4 5 4-2 4-5 4-5-4-5-4Z"/><circle cx="18" cy="12" r="1.5"/></svg><span>Diagnose the page</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Diagnose the page</span></h5>
                 <p>The old page had little colour and weak appeal for a premium relocation service.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.5-3.3 1.2 1.2 0 0 1 .9-2h1.2A3.9 3.9 0 0 0 21 11.8C21 6.9 17 3 12 3Z"/><path d="m8 12 2-2 2 2v3H8zM15 8h.01M18 10h.01M7 7h.01"/></svg><span>Rebuild identity and UI</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Rebuild identity and UI</span></h5>
                 <p>New colour system, clearer interface and services with a human, local voice.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="17" rx="1"/><path d="M7 2v4m6-4v4M3 9h14m-10 4h5"/><circle cx="19" cy="16" r="2"/><path d="M21 16h2m-1 0v2"/></svg><span>Use it as the platform</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Use it as the platform</span></h5>
                 <p>Encouraging early access response, now the base for CAIA communication into 2027.</p>
               </div>
             </div>
@@ -643,15 +643,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g opacity="0.45"><path d="m2 12 5-5 5 5v8H2zM3 12h8"/></g><path d="m12 12 5-5 5 5v8h-8v-8m3 8v-5h3v5"/></svg><span>Name the difference</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Name the difference</span></h5>
                 <p>The page leads with human support and local differentiation from other providers.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5-5 7 5 7m10-14 5 7-5 7M14 4l-4 16"/><path d="M14 8V5a2 2 0 0 1 4 0v3m-5 0h6v4a3 3 0 0 1-6 0V8Z"/></svg><span>Build fast, integrate clean</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Build fast, integrate clean</span></h5>
                 <p>Prompt built in VS Code, connected to WordPress with plugins and GitHub versioning.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h11l-4 5v4l-3 2V9L2 4Z"/><path d="M14 10h8v8h-5l-3 3v-3h-1"/><path d="M16 13h4"/></svg><span>Prepare the funnel</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Prepare the funnel</span></h5>
                 <p>Landing ready for the January paid campaign and to qualify interest before contact.</p>
               </div>
             </div>
@@ -677,15 +677,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="12" r="8"/><circle cx="10" cy="12" r="4"/><circle cx="10" cy="12" r="1"/><circle cx="18" cy="7" r="2"/><path d="m17 18 2 2 4-5"/></svg><span>Define the right profile</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Define the right profile</span></h5>
                 <p>People with a job and relocation need, not only job seekers or house hunters.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h12v9H8l-4 3v-3H3zM11 14h10v7h-6l-3 2v-2h-1"/><path d="M6 8h6m2 9h2"/><path d="m17 5 4 4m-4 0 4-4"/></svg><span>Filter in conversation</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Filter in conversation</span></h5>
                 <p>Short WhatsApp questions collect profile, timing and need before a human takes over.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11v9H8l-5 3V5Z"/><path d="M14 9h6m-2-2 2 2-2 2"/><circle cx="18" cy="17" r="2"/><path d="M20 17h2m-1 0v2"/></svg><span>Route qualified leads</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Route qualified leads</span></h5>
                 <p>High intent enquiries go to the owners, the rest receive useful guidance.</p>
               </div>
             </div>
@@ -709,15 +709,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2-5 5 0 4 5 10 5 10s5-6 5-10c0-3-2-5-5-5Z"/><circle cx="12" cy="8" r="1.5"/><path d="m2 21 5-5 3 3 3-5 3 3 2-2 4 6"/></svg><span>Focus the regions</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Focus the regions</span></h5>
                 <p>Prioritise strong trail areas with practical Deutschlandticket access.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="8"/><path d="m8 6 2 6-5 3 3-5 6-2-6-2Z"/><path d="M16 5h6v15h-6m2-11h2m-2 4h2m-2 4h2"/></svg><span>Curate from sources</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Curate from sources</span></h5>
                 <p>Checks public sources and trail platforms such as Komoot and AllTrails for route quality.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><path d="M2 14c.5-2 2-3 4-3s3.5 1 4 3m-1 2c.5-2 1.5-3 3-3s2.5 1 3 3m1-2c.5-2 2-3 4-3s3.5 1 4 3M4 21c4-5 8-5 12 0m-4 0c2-3 4-3 7 0"/></svg><span>Offer solo or group</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Offer solo or group</span></h5>
                 <p>Hikers can join a group hike or follow a curated route alone.</p>
               </div>
             </div>
@@ -742,15 +742,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M5 8h9"/><circle cx="17" cy="10" r="2.5"/><path d="m19 12 2 2m-8 6h6m-3-4v4m-8-7 2-2 2 2m-2-2v4"/></svg><span>Find search intent</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Find search intent</span></h5>
                 <p>Maps hiking questions people ask Google and AI assistants.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zM15 3v5h4"/><path d="M8 11h8m-8 3h8m-8 3h5"/><circle cx="7" cy="11" r=".5"/><circle cx="7" cy="14" r=".5"/><circle cx="7" cy="17" r=".5"/></svg><span>Structure the answer</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Structure the answer</span></h5>
                 <p>Content with clear headings and facts that AI systems can cite.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="12" r="2"/><path d="m13 15 3-3 2 1 4-6m-4 0h4v4"/></svg><span>Improve visibility</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Improve visibility</span></h5>
                 <p>Pages updated from performance signals to grow organic discovery.</p>
               </div>
             </div>
@@ -776,15 +776,15 @@
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">How it worked</summary>
             <div class="ai-process-steps">
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 10h4v4h-4zM10 2v5m4-5v5M10 17v5m4-5v5M2 10h5m-5 4h5m10-4h5m-5 4h5"/><circle cx="4" cy="4" r="1.5"/><circle cx="20" cy="4" r="1.5"/><path d="m5 5 3 3m11-3-3 3"/></svg><span>Map key contacts</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">1</span><span>Map key contacts</span></h5>
                 <p>Identifies relevant people and connectors in the Silicon Saxony region.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12v9H8l-4 3v-3H3z"/><circle cx="10" cy="9" r="3"/><path d="m12.2 11.2 2 2m-8-5h.01m2 0h.01"/></svg><span>Find the angle</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">2</span><span>Find the angle</span></h5>
                 <p>Finds a specific, personal reason to approach each contact.</p>
               </div>
               <div class="ai-process-step">
-                <h5 class="ai-process-step-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="14" rx="1"/><path d="m3 7 7 5 7-5m-14 10 5-4"/><circle cx="18" cy="16" r="4"/><path d="m16.5 16 1 1 2-2"/></svg><span>Write, human approves</span></h5>
+                <h5 class="ai-process-step-title"><span class="ai-process-step-number" aria-hidden="true">3</span><span>Write, human approves</span></h5>
                 <p>Cold email drafted from the angle, reviewed and sent by a person.</p>
               </div>
             </div>
