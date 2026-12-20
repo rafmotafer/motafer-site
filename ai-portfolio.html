@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark-mode">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Motafer | AI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    * { border-radius: 0 !important; }
+    [class~="text-indigo-600"] {
+      color: #0d63a5 !important;
+      background-image: linear-gradient(180deg, #0d63a5 0%, #07396d 55%, #001a49 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    [class~="border-indigo-600"] {
+      border-color: transparent !important;
+      border-image: linear-gradient(180deg, #0d63a5 0%, #07396d 55%, #001a49 100%) 1 !important;
+    }
+    .ai-case-card {
+      transition: background-image 180ms ease, border-color 180ms ease;
+    }
+    .ai-case-card h3 {
+      font-size: 1.46rem;
+      line-height: 1.3;
+    }
+    .ai-strategy-title-label { letter-spacing: 0.2em; }
+    .ai-case-card:hover,
+    .ai-case-card:focus-within {
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%);
+      border-color: #07386b;
+    }
+    .ai-case-card:hover *,
+    .ai-case-card:focus-within * {
+      color: #ffffff !important;
+    }
+    .ai-case-card:hover [class~="text-indigo-600"],
+    .ai-case-card:focus-within [class~="text-indigo-600"] {
+      background-image: none;
+      -webkit-text-fill-color: #ffffff;
+    }
+    .ai-case-card:hover [class~="bg-slate-50"],
+    .ai-case-card:focus-within [class~="bg-slate-50"] {
+      background-color: rgba(0, 0, 0, 0.14) !important;
+    }
+    a:not([aria-label="Rafael Motafer home"]),
+    button,
+    [role="button"],
+    summary {
+      transition: background-image 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .hero-title-word {
+      font-style: italic;
+      font-weight: 200;
+      transition: background-image 180ms ease, color 180ms ease;
+    }
+    .hero-title-word:hover {
+      color: transparent;
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    a:not([aria-label="Rafael Motafer home"]):hover,
+    a:not([aria-label="Rafael Motafer home"]):focus-visible,
+    button:hover,
+    button:focus-visible,
+    [role="button"]:hover,
+    [role="button"]:focus-visible,
+    summary:hover,
+    summary:focus-visible,
+    input[type="button"]:hover,
+    input[type="button"]:focus-visible,
+    input[type="submit"]:hover,
+    input[type="submit"]:focus-visible {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%) !important;
+      background-color: transparent !important;
+      border-color: #07386b !important;
+    }
+    a:not([aria-label="Rafael Motafer home"]):hover *,
+    a:not([aria-label="Rafael Motafer home"]):focus-visible *,
+    button:hover *,
+    button:focus-visible *,
+    [role="button"]:hover *,
+    [role="button"]:focus-visible *,
+    summary:hover *,
+    summary:focus-visible * {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+    }
+    a:not([aria-label="Rafael Motafer home"]):hover [class~="text-indigo-600"],
+    a:not([aria-label="Rafael Motafer home"]):focus-visible [class~="text-indigo-600"],
+    button:hover [class~="text-indigo-600"],
+    button:focus-visible [class~="text-indigo-600"],
+    [role="button"]:hover [class~="text-indigo-600"],
+    [role="button"]:focus-visible [class~="text-indigo-600"] {
+      background-image: none;
+    }
+    [class~="hover:text-indigo-800"]:hover { opacity: 0.8; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .ai-case-strategy summary::after {
+      content: "+";
+      flex: none;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .ai-case-strategy[open] summary::after { content: "−"; }
+    .portfolio-collapsible {
+      padding-block: 2rem;
+    }
+    .portfolio-collapsible > summary::after {
+      content: "+";
+      flex: none;
+      margin-left: auto;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .portfolio-collapsible[open] > summary::after { content: "−"; }
+    .ai-case-meta-secondary {
+      margin-top: 0.65rem;
+      color: #64748b;
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .ai-case-meta-secondary + .ai-case-meta-secondary { margin-top: 0.35rem; }
+    .ai-case-meta-secondary + p:not(.ai-case-meta-secondary) { margin-top: 0.9rem; }
+    .ai-case-meta-secondary strong { color: #475569; font-weight: 600; }
+    .persona-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .persona-filter button {
+      padding: 0.55rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .persona-filter button[aria-pressed="true"] {
+      border-color: #0d63a5;
+      background: #0d63a5;
+      color: #ffffff;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin-top: 0.75rem;
+      padding: 0.22rem 0.48rem;
+      border: 1px solid #94a3b8;
+      color: #475569;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .status-badge--live {
+      border-color: #15803d;
+      color: #15803d;
+    }
+    .status-badge--build {
+      border-color: #1d4ed8;
+      color: #1d4ed8;
+    }
+    .status-badge--concept {
+      border-color: #7c3aed;
+      color: #7c3aed;
+    }
+    [hidden] { display: none !important; }
+    .portfolio-stack-panel {
+      margin-block: 2rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+    .portfolio-stack-title {
+      margin-bottom: 0.6rem;
+      color: #64748b;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .portfolio-stack-panel .ai-case-meta-secondary { margin-top: 0; }
+    .portfolio-stack-panel .ai-case-meta-secondary + .ai-case-meta-secondary { margin-top: 0.35rem; }
+    .portfolio-case-thumb {
+      display: block;
+      width: 100%;
+      height: 9rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #303030;
+      object-fit: cover;
+    }
+    .video-photo-preview {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1115 / 768;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background-color: #0a0a0a;
+      object-fit: cover;
+    }
+    .video-photo-preview--collage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem;
+    }
+    .video-photo-preview--collage img {
+      display: block;
+      width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .portfolio-full-button { border: 1px solid #404040; }
+    .portfolio-card-details summary::after {
+      content: "+";
+      flex: none;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .portfolio-card-details[open] summary::after { content: "−"; }
+    .libutton {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7px;
+      text-align: center;
+      outline: none;
+      text-decoration: none !important;
+      color: #ffffff !important;
+      width: 200px;
+      height: 32px;
+      background-color: #0a66c2;
+      font-family: "SF Pro Text", Helvetica, sans-serif;
+    }
+    .newsletter-logo {
+      width: 200px;
+      height: 80px;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .hero-portrait {
+      width: 100%;
+      aspect-ratio: 1080 / 988;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 68% 72%, rgba(11, 95, 165, 0.24) 0%, rgba(7, 56, 107, 0.1) 43%, transparent 76%);
+    }
+    .hero-portrait img {
+      display: block;
+      width: 100%;
+      height: 70%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+    .brand-logo-light,
+    .brand-logo-dark {
+      width: 50.6px;
+      height: 50.6px;
+    }
+    .brand-logo-dark { display: none; }
+    html.dark-mode body {
+      background-color: #050505 !important;
+      color: #e5e5e5 !important;
+    }
+    html.dark-mode .ai-strategy-title-label {
+      color: transparent;
+      background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.7) 0%, #82b4db 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html.dark-mode #ai-strategy-portfolio {
+      padding-block: 2rem;
+      background-color: #151515;
+    }
+    html.dark-mode #social-media-portfolio { background-color: #1a1a1a; }
+    html.dark-mode #video-photo-portfolio { background-color: #191919; }
+    html.dark-mode .hero-portrait {
+      background-image: radial-gradient(ellipse at 68% 72%, rgba(11, 95, 165, 0.3) 0%, rgba(7, 56, 107, 0.12) 43%, transparent 76%);
+    }
+    html.dark-mode .brand-logo-light { display: none; }
+    html.dark-mode .brand-logo-dark { display: block; }
+    html.dark-mode [class~="bg-white"],
+    html.dark-mode [class~="bg-white/95"] {
+      background-color: #0a0a0a !important;
+    }
+    html.dark-mode body[class~="bg-white"] {
+      background-color: #050505 !important;
+    }
+    html.dark-mode [class~="bg-slate-50"],
+    html.dark-mode [class~="bg-slate-50/60"] {
+      background-color: #0e0e0e !important;
+    }
+    html.dark-mode [class~="bg-slate-100"] {
+      background-color: #171717 !important;
+    }
+    html.dark-mode [class~="bg-slate-950"] {
+      background-color: #000000 !important;
+    }
+    html.dark-mode [class~="text-slate-950"],
+    html.dark-mode [class~="text-slate-900"] {
+      color: #f5f5f5 !important;
+    }
+    html.dark-mode [class~="text-slate-700"],
+    html.dark-mode [class~="text-slate-600"] {
+      color: #c4c4c4 !important;
+    }
+    html.dark-mode [class~="text-slate-500"],
+    html.dark-mode [class~="text-slate-400"] {
+      color: #8a8a8a !important;
+    }
+    html.dark-mode .ai-case-meta-secondary { color: #a3a3a3; }
+    html.dark-mode .ai-case-meta-secondary strong { color: #d4d4d4; }
+    html.dark-mode .portfolio-stack-panel {
+      border-color: #303030;
+      background-color: #111111;
+    }
+    html.dark-mode .portfolio-stack-title { color: #a3a3a3; }
+    html.dark-mode .video-photo-preview { border-color: #303030; }
+    html.dark-mode [class~="border-slate-200"],
+    html.dark-mode [class~="border-slate-200/80"],
+    html.dark-mode [class~="border-slate-300"] {
+      border-color: #292929 !important;
+    }
+    html.dark-mode [class~="text-indigo-600"] {
+      color: #e5e5e5 !important;
+      background-image: none;
+      -webkit-text-fill-color: #e5e5e5 !important;
+    }
+    html.dark-mode [class~="border-indigo-600"] {
+      border-color: #737373 !important;
+      border-image: linear-gradient(180deg, #737373 0%, #404040 55%, #262626 100%) 1 !important;
+    }
+    html.dark-mode .ai-case-card,
+    html.dark-mode .service-card {
+      border-color: #262626 !important;
+      border-width: 1px;
+    }
+    html.dark-mode .ai-case-card {
+      background-color: #0a0a0a;
+    }
+    html.dark-mode #social-media-portfolio .ai-case-card { background-color: #111111; }
+    html.dark-mode #video-photo-portfolio .ai-case-card { background-color: #101010; }
+    html.dark-mode .ai-case-card:hover,
+    html.dark-mode .ai-case-card:focus-within {
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%);
+      border-color: #07386b !important;
+    }
+    html.dark-mode .ai-case-card:hover [class~="text-indigo-600"],
+    html.dark-mode .ai-case-card:focus-within [class~="text-indigo-600"] {
+      color: #ffffff !important;
+      background-image: none;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+    html.dark-mode a:not([aria-label="Rafael Motafer home"]):hover,
+    html.dark-mode a:not([aria-label="Rafael Motafer home"]):focus-visible,
+    html.dark-mode button:hover,
+    html.dark-mode button:focus-visible,
+    html.dark-mode [role="button"]:hover,
+    html.dark-mode [role="button"]:focus-visible,
+    html.dark-mode summary:hover,
+    html.dark-mode summary:focus-visible,
+    html.dark-mode input[type="button"]:hover,
+    html.dark-mode input[type="button"]:focus-visible,
+    html.dark-mode input[type="submit"]:hover,
+    html.dark-mode input[type="submit"]:focus-visible {
+      background-image: linear-gradient(135deg, #0b5fa5 0%, #07386b 55%, #001a49 100%) !important;
+      background-color: transparent !important;
+      border-color: #07386b !important;
+    }
+    html.dark-mode .libutton {
+      background-color: #171717;
+    }
+    html.dark-mode .shadow-slate-200\/60 {
+      --tw-shadow-color: rgb(0 0 0 / 0.35);
+    }
+    html.dark-mode #themeToggle .theme-icon-light { display: block; }
+    html.dark-mode #themeToggle .theme-icon-dark { display: none; }
+    html.dark-mode ::selection {
+      background-color: #404040;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center" aria-label="Rafael Motafer home">
+        <img src="images/motafer-branding.png" alt="Motafer branding" class="brand-logo-light object-contain" />
+        <img src="images/motafer-branding-white.png" alt="Motafer branding" class="brand-logo-dark object-contain" />
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+        <a href="index.html#about" class="hover:text-slate-950 transition">About</a>
+        <a href="index.html#services" class="hover:text-slate-950 transition">Consulting</a>
+        <a href="ai-portfolio.html#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
+        <a href="social-video-photo.html#social-media-portfolio" class="hover:text-slate-950 transition">Social, Photo &amp; Video</a>
+        <a href="index.html#newsletter" class="hover:text-slate-950 transition">Newsletter</a>
+        <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="themeToggle" type="button" class="p-2 border border-slate-200 text-slate-600 transition" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-icon-dark h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="theme-icon-light hidden h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="bg-slate-950 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition shadow-sm">
+          Discuss a project
+        </a>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 text-sm font-medium text-slate-700">
+      <a href="index.html#about" class="block py-1">About</a>
+      <a href="index.html#services" class="block py-1">Consulting &amp; Speaking</a>
+      <a href="ai-portfolio.html#ai-strategy-portfolio" class="block py-1">AI Portfolio</a>
+      <a href="social-video-photo.html#social-media-portfolio" class="block py-1">Social, Photo &amp; Video</a>
+      <a href="index.html#newsletter" class="block py-1">Newsletter</a>
+      <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="block py-1">LinkedIn</a>
+      <a href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer" class="block py-1 font-bold text-indigo-600">Discuss a project →</a>
+    </div>
+  </header>
+
+  <main class="pt-8 pb-16">
+    <section id="ai-strategy-portfolio" class="max-w-6xl mx-auto px-4 sm:px-6 mt-14" aria-labelledby="ai-strategy-portfolio-title">
+      <h2 id="ai-strategy-portfolio-title" class="flex items-center gap-3 text-3xl sm:text-4xl font-semibold text-slate-950">
+        <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M12 4v4M3 11v5m18-5v5M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg>
+        <span class="ai-strategy-title-label">AI STRATEGY PORTFOLIO</span>
+      </h2>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+            <span>#1 GEO/AEO</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · REAL ESTATE</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> SEO · GEO/AEO · Search intent · Answer optimization</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code</p>
+          <p class="mt-2 text-slate-600">SEO tailored for AI answers, with two clients ranking at the top of ChatGPT and Gemini.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">I focused on high-intent questions because prospective customers increasingly use AI tools to compare options; clear answers and topical authority can help clients get discovered.</p>
+          </details>
+          <a href="index.html#newsletter" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Read the newsletter →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 19 7-13 4 7 3-4 6 10H2Z"/><path d="m9 6 2 4"/></svg>
+            <span>Germany Hiking</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Web development · Vibe coding</p>
+          <p class="ai-case-meta-secondary"><strong>Tech stack:</strong> HTML · CSS · JavaScript · Supabase</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> Claude · VS Code · Supabase</p>
+          <p class="mt-2 text-slate-600">An AI-powered hiking platform, built one idea at a time.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">To make the product testable early, I chose AI-assisted prototyping and an iterative, one-idea-at-a-time build.</p>
+          </details>
+          <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the website →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2 6 6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m19 3 .7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3Z"/></svg>
+            <span>CAIA Rebranding</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Brand strategy · Positioning · Brand voice</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Canva</p>
+          <p class="mt-2 text-slate-600">A new identity and brand voice for the Dresden-based agency.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because a Dresden relocation agency needs a clear, location-specific identity, I aligned its positioning, visuals and brand voice around its expertise.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/relocation-services-dresden/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the Dresden relocation services page →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 8h18M7 12h4m-4 4h10"/></svg>
+            <span>CAIA Landing Page</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <p class="ai-case-meta-secondary"><strong>Focus:</strong> Paid campaigns · Ads funnel</p>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversion strategy · Landing page optimization</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code</p>
+          <p class="mt-2 text-slate-600">An acquisition landing page for Asian professionals in the semiconductor industry.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because Asian semiconductor professionals have specific relocation questions, I paired a focused value proposition with a direct conversion path.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the semiconductor acquisition landing page →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12h-9l-5 4v-4H4V5Z"/><circle cx="9" cy="11" r=".7"/><circle cx="12" cy="11" r=".7"/><circle cx="15" cy="11" r=".7"/></svg>
+            <span>WhatsApp Lead Agent</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--concept">Concept / Prototype</span>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversational AI · Lead qualification · Workflow design</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · WhatsApp · Muse</p>
+          <p class="mt-2 text-slate-600">A planned agent to qualify leads and route them directly to the business owners.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">To reduce friction in lead response, this concept focuses on qualifying enquiries in WhatsApp and routing high-intent leads to the owners.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View the WhatsApp lead agent concept →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Trail Curator</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> AI agent design · Route discovery · Transit filters</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code · Muse</p>
+          <p class="mt-2 text-slate-600">An agent for discovering routes covered by the Deutschlandticket.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because Deutschlandticket access is central to practical route planning, I designed the agent to surface trails that fit real travel requirements.</p>
+          </details>
+          <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Explore Germany Hiking →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5m-9 5h5m-5 4h5"/></svg>
+            <span>SEO/GEO Content Agent</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prompts · SEO · GEO · AEO · AI agents</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · VS Code</p>
+          <p class="mt-2 text-slate-600">An organic content agent for Germany Hiking.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Because organic discovery matters for trip planning, I designed the agent around hikers’ search intent and clear answers for both traditional and AI search.</p>
+          </details>
+          <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the Germany Hiking website →</a>
+        </article>
+        <article class="ai-case-card border border-slate-200 p-6">
+          <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
+            <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 7.5 10.7 16m4.6 0L17 7.5M8 6h8"/></svg>
+            <span>Silicon Saxony Outreach Pipeline</span>
+          </h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--build">In build</span>
+          <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prospect research · Lead generation · Personalized outreach · Multi-agent workflow</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · VS Code</p>
+          <p class="mt-2 text-slate-600">Three agents map connections, find a relevant angle, and write cold emails.</p>
+          <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
+            <p class="mt-2 text-sm text-slate-600">Since generic outreach is easy to ignore, I designed a workflow to find relevant connections, identify a reason to engage, and personalize each email.</p>
+          </details>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View the Silicon Saxony outreach pipeline →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <nav aria-label="Footer" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap gap-6 text-sm font-medium text-slate-600">
+      <a href="index.html" class="hover:text-slate-950 transition">All work</a>
+      <a href="ai-portfolio.html#ai-strategy-portfolio" class="hover:text-slate-950 transition">AI Portfolio</a>
+      <a href="social-video-photo.html#social-media-portfolio" class="hover:text-slate-950 transition">Social, Photo &amp; Video</a>
+      <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
+    </nav>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("hidden") === false;
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      mobileMenuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") document.documentElement.classList.remove("dark-mode");
+
+    function updateThemeToggle() {
+      const isDarkMode = document.documentElement.classList.contains("dark-mode");
+      const label = isDarkMode ? "Switch to light mode" : "Switch to dark mode";
+      themeToggle.setAttribute("aria-label", label);
+      themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+      themeToggle.title = label;
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDarkMode = document.documentElement.classList.toggle("dark-mode");
+      localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+      updateThemeToggle();
+    });
+    updateThemeToggle();
+  </script>
+</body>
+</html>

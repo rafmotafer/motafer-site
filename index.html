@@ -133,6 +133,32 @@
     .ai-case-meta-secondary + .ai-case-meta-secondary { margin-top: 0.35rem; }
     .ai-case-meta-secondary + p:not(.ai-case-meta-secondary) { margin-top: 0.9rem; }
     .ai-case-meta-secondary strong { color: #475569; font-weight: 600; }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      margin-top: 0.75rem;
+      padding: 0.22rem 0.48rem;
+      border: 1px solid #94a3b8;
+      color: #475569;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .status-badge--live {
+      border-color: #15803d;
+      color: #15803d;
+    }
+    .status-badge--build {
+      border-color: #1d4ed8;
+      color: #1d4ed8;
+    }
+    .status-badge--concept {
+      border-color: #7c3aed;
+      color: #7c3aed;
+    }
     .portfolio-stack-panel {
       margin-block: 2rem;
       padding: 1rem 1.25rem;
@@ -464,7 +490,7 @@
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · REAL ESTATE</p>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> SEO · GEO/AEO · Search intent · Answer optimization</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code</p>
           <p class="mt-2 text-slate-600">SEO tailored for AI answers, with two clients ranking at the top of ChatGPT and Gemini.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
@@ -480,7 +506,7 @@
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2C</p>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Web development · Vibe coding</p>
           <p class="ai-case-meta-secondary"><strong>Tech stack:</strong> HTML · CSS · JavaScript · Supabase</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> Claude · VS Code · Supabase</p>
           <p class="mt-2 text-slate-600">An AI-powered hiking platform, built one idea at a time.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
@@ -495,13 +521,13 @@
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Brand strategy · Positioning · Brand voice</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Canva</p>
           <p class="mt-2 text-slate-600">A new identity and brand voice for the Dresden-based agency.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because a Dresden relocation agency needs a clear, location-specific identity, I aligned its positioning, visuals and brand voice around its expertise.</p>
           </details>
-          <a href="https://caiarelocation.com/home/relocation-services-dresden/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+          <a href="https://caiarelocation.com/home/relocation-services-dresden/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the Dresden relocation services page →</a>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -511,13 +537,13 @@
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
           <p class="ai-case-meta-secondary"><strong>Focus:</strong> Paid campaigns · Ads funnel</p>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversion strategy · Landing page optimization</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code</p>
           <p class="mt-2 text-slate-600">An acquisition landing page for Asian professionals in the semiconductor industry.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because Asian semiconductor professionals have specific relocation questions, I paired a focused value proposition with a direct conversion path.</p>
           </details>
-          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the semiconductor acquisition landing page →</a>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -525,14 +551,15 @@
             <span>WhatsApp Lead Agent</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--concept">Concept / Prototype</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Conversational AI · Lead qualification · Workflow design</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · WhatsApp · Muse</p>
           <p class="mt-2 text-slate-600">A planned agent to qualify leads and route them directly to the business owners.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">To reduce friction in lead response, this concept focuses on qualifying enquiries in WhatsApp and routing high-intent leads to the owners.</p>
           </details>
-          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View the WhatsApp lead agent concept →</a>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -540,9 +567,10 @@
             <span>Trail Curator</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> AI agent design · Route discovery · Transit filters</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
-          <p class="mt-2 text-slate-600">An agent for routes covered by the Deutschlandticket, currently in development.</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · VS Code · Muse</p>
+          <p class="mt-2 text-slate-600">An agent for discovering routes covered by the Deutschlandticket.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because Deutschlandticket access is central to practical route planning, I designed the agent to surface trails that fit real travel requirements.</p>
@@ -555,14 +583,15 @@
             <span>SEO/GEO Content Agent</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--live">Live</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prompts · SEO · GEO · AEO · AI agents</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
-          <p class="mt-2 text-slate-600">An organic content agent for Germany Hiking, currently in development.</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · VS Code</p>
+          <p class="mt-2 text-slate-600">An organic content agent for Germany Hiking.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Because organic discovery matters for trip planning, I designed the agent around hikers’ search intent and clear answers for both traditional and AI search.</p>
           </details>
-          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+          <a href="https://germanyhiking.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">Visit the Germany Hiking website →</a>
         </article>
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -570,14 +599,15 @@
             <span>Silicon Saxony Outreach Pipeline</span>
           </h3>
           <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">B2B · B2C</p>
+          <span class="status-badge status-badge--build">In build</span>
           <p class="ai-case-meta-secondary"><strong>Skills:</strong> Prospect research · Lead generation · Personalized outreach · Multi-agent workflow</p>
-          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · Google AI Studio · VS Code · Copilot · Muse</p>
+          <p class="ai-case-meta-secondary"><strong>Tools:</strong> ChatGPT · Claude · VS Code</p>
           <p class="mt-2 text-slate-600">Three agents map connections, find a relevant angle, and write cold emails.</p>
           <details class="ai-case-strategy mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Why I chose this approach</summary>
             <p class="mt-2 text-sm text-slate-600">Since generic outreach is easy to ignore, I designed a workflow to find relevant connections, identify a reason to engage, and personalize each email.</p>
           </details>
-          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">See the page →</a>
+          <a href="https://caiarelocation.com/home/realpeoplenotbots/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition">View the Silicon Saxony outreach pipeline →</a>
         </article>
       </div>
     </section>
