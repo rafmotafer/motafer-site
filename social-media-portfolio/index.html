@@ -377,6 +377,95 @@
       background-color: #404040;
       color: #ffffff;
     }
+    .social-reason-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .social-reason-card {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+    }
+    .social-reason-card-icon {
+      display: block;
+      width: 1.5rem;
+      height: 1.5rem;
+      color: #15803d;
+    }
+    .social-reason-card h3 {
+      margin-top: 0.75rem;
+      color: #0f172a;
+      font-size: 0.9375rem;
+      font-weight: 800;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .social-reason-card p {
+      margin-top: 0.5rem;
+      color: #475569;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .social-reasons-cta {
+      margin-top: 1.5rem;
+      color: #475569;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .social-contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .social-contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.65rem 1rem;
+      border: 1px solid #0f172a;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .social-contact-link--secondary {
+      border-color: #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    html.dark-mode .social-reason-card {
+      border-color: #303030;
+      background-color: #111111;
+    }
+    html.dark-mode .social-reason-card h3 { color: #f5f5f5; }
+    html.dark-mode .social-reason-card p,
+    html.dark-mode .social-reasons-cta { color: #c4c4c4; }
+    html.dark-mode .social-reason-card-icon { color: #4ade80; }
+    html.dark-mode .social-contact-link {
+      border-color: #f5f5f5;
+      background-color: #f5f5f5;
+      color: #0a0a0a;
+    }
+    html.dark-mode .social-contact-link--secondary {
+      border-color: #404040;
+      background-color: #171717;
+      color: #f5f5f5;
+    }
+    @media (min-width: 640px) {
+      .social-reason-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .social-reason-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+      .social-reason-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body class="bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
@@ -405,14 +494,16 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
         <div class="text-xs font-extrabold uppercase tracking-[0.18em] text-indigo-600">
-          Rafael Motafer · AI Growth Marketing
+          Rafael Motafer · Social, Photo and Video
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-950 leading-[1.08]">
-          The AI <em class="hero-title-word">Marketer</em> consultant <em class="hero-title-word">trusted</em>&nbsp;by <em class="hero-title-word">several</em> clients
+          Social media, paid campaigns, photo and video that people actually stop for.
         </h1>
+
         <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
-          I’ve spent 12+ years helping brands, startups and teams understand what is changing and what to do next.
+          17,390 Instagram views in 28 days, mostly from new audiences. Urbanature engagement grew 70% and followers 35% in three months. DeVry Flow reached 4,000+ views per edition. I shoot, write and publish from the field. Based in Dresden, available now and open to relocation in Germany.
         </p>
+        <a href="#services" class="inline-flex items-center justify-center bg-slate-950 text-white text-sm font-semibold px-4 py-2.5 hover:bg-slate-800 transition">Get in touch</a>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-200">
           <div>
             <div class="text-2xl sm:text-3xl font-extrabold text-slate-950">12+</div>
@@ -444,8 +535,8 @@
       </summary>
       <div class="portfolio-stack-panel">
         <p class="portfolio-stack-title">Tech stack</p>
-        <p class="ai-case-meta-secondary"><strong>Creative tools:</strong> Adobe Creative Suite · Photoshop · Lightroom · Premiere Pro · Adobe Express · Canva</p>
-        <p class="ai-case-meta-secondary"><strong>Project management:</strong> Trello · Asana · Notion · HubSpot</p>
+        <p class="ai-case-meta-secondary"><strong>Creative tools:</strong> Photoshop · Lightroom · Premiere Pro</p>
+        <p class="ai-case-meta-secondary"><strong>Project management:</strong> Trello · Asana · HubSpot</p>
       </div>
       <div class="grid md:grid-cols-2 gap-6">
         <article class="ai-case-card border border-slate-200 p-6">
@@ -454,7 +545,7 @@
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9H3z"/><path d="M9 20v-6h6v6"/></svg>
             <span>Relocation</span>
           </h3>
-          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">CAIA Relocation · Dresden · 2026–Present</p>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">CAIA Relocation · Dresden · 2026 to present</p>
           <p class="mt-2 text-slate-600">B2B and B2C content strategy across social channels, supported by traditional SEO and GEO/AEO.</p>
           <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Responsibilities</summary>
@@ -471,8 +562,8 @@
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h16v17M8 8h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2M2 21h20"/></svg>
             <span>Real Estate</span>
           </h3>
-          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Your Home Berlin · 2025–Nov 2026</p>
-          <p class="mt-2 text-slate-600">Lead digital strategy, visual assets and channel operations for a Berlin real-estate agency.</p>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Your Home Berlin · 2025 to November 2026</p>
+          <p class="mt-2 text-slate-600">Led digital strategy, visual assets and channel operations for a Berlin real-estate agency.</p>
           <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Responsibilities</summary>
             <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
@@ -488,13 +579,14 @@
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>
             <span>Eco Travel</span>
           </h3>
-          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Urbanature Travel · 2023–2024</p>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Urbanature Travel · 2023 to 2024</p>
           <p class="mt-2 text-slate-600">Built the social media function and content and advertising strategy, with product and user-experience advice.</p>
           <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results</summary>
             <ul class="mt-2 list-disc space-y-1 pl-4 text-sm text-slate-600">
               <li>Social media engagement increased 70% through a targeted content strategy.</li>
               <li>Following grew 35% within three months through organic campaigns.</li>
+              <li>Click-through rate increased 15%.</li>
               <li>Organic website traffic increased 9% through B2B/B2C hybrid campaigns.</li>
               <li>Quarterly target: launch at least two innovative travel experiences.</li>
             </ul>
@@ -506,7 +598,7 @@
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v8m-4-4h8"/></svg>
             <span>Health Insurance</span>
           </h3>
-          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Camed Insurance · 2009–2014</p>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Camed Insurance · 2009 to 2014</p>
           <p class="mt-2 text-slate-600">Built the social media department and customer-service strategy, and led development for a web marketplace and mobile app.</p>
           <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results</summary>
@@ -514,7 +606,7 @@
               <li>Social media engagement increased 56% through a targeted content strategy.</li>
               <li>Following grew 80% in 12 months through organic and paid campaigns.</li>
               <li>Website traffic from social referrals increased 46%.</li>
-              <li>Service targets: respond to stakeholder concerns within 24–48 hours and maintain at least 85% positive sentiment.</li>
+              <li>Service targets: respond to stakeholder concerns within 24 to 48 hours and maintain at least 85% positive sentiment.</li>
             </ul>
           </details>
         </article>
@@ -524,7 +616,7 @@
             <svg aria-hidden="true" class="h-6 w-6 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
             <span>Food & Lifestyle</span>
           </h3>
-          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Saladex Delivery · 2016–2017</p>
+          <p class="mt-1 text-xs font-bold uppercase tracking-widest text-slate-500">Saladex Delivery · 2016 to 2017</p>
           <p class="mt-2 text-slate-600">Created content and design, copywriting, advertising and event strategies, supported by reporting and database-driven remarketing.</p>
           <details class="portfolio-card-details mt-4 border-l-4 border-indigo-600 bg-slate-50 p-4">
             <summary class="flex cursor-pointer items-center justify-between gap-3 text-xs font-extrabold uppercase tracking-widest text-indigo-600">Results</summary>
@@ -563,8 +655,8 @@
       </summary>
       <div class="portfolio-stack-panel">
         <p class="portfolio-stack-title">Tech stack</p>
-        <p class="ai-case-meta-secondary"><strong>Creative tools:</strong> Adobe Creative Suite · Photoshop · Lightroom · Premiere Pro · Adobe Express · Canva</p>
-        <p class="ai-case-meta-secondary"><strong>Project management:</strong> Trello · Asana · Notion · HubSpot</p>
+        <p class="ai-case-meta-secondary"><strong>Creative tools:</strong> Photoshop · Lightroom · Premiere Pro</p>
+        <p class="ai-case-meta-secondary"><strong>Project management:</strong> Trello · Asana · HubSpot</p>
       </div>
       <div class="grid md:grid-cols-2 gap-6">
         <article class="ai-case-card border border-slate-200 p-6">
@@ -593,43 +685,47 @@
     </details>
   </main>
 
-  <!-- FIVE REASONS TO GET IN TOUCH (SERVICES HUB) -->
+  <!-- REASONS TO GET IN TOUCH -->
   <section id="services" class="py-16 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-12">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Work with Rafael</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 mt-2">Reasons to get in touch</h2>
+      <div class="max-w-3xl mb-8">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">Work with Rafael on social and paid</h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-600">Social content, paid campaigns, video and community work that turns attention into qualified demand. English C2, Portuguese native, Spanish and French B1, German B1 progressing toward B2.</p>
       </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Card 1 -->
-        <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" data-enquiry="Consulting" class="service-card group p-6 rounded-2xl border border-slate-200 hover:border-slate-950 bg-white hover:bg-slate-50/60 transition flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Consulting</span>
-            <h3 class="text-xl font-extrabold text-slate-950 mt-2">Core Consulting Service</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-              Hands-on strategy, audits, and execution trusted by ambitious brands and founders.
-            </p>
-          </div>
-          <div class="mt-6 font-bold text-sm text-slate-950 group-hover:translate-x-1 transition-transform">
-            Discuss consulting →
-          </div>
-        </a>
-
-        <!-- Card 2 -->
-        <a href="mailto:motafer353@gmail.com" data-enquiry="Speaking" class="service-card group p-6 rounded-2xl border border-slate-200 hover:border-slate-950 bg-white hover:bg-slate-50/60 transition flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Speaking</span>
-            <h3 class="text-xl font-extrabold text-slate-950 mt-2">Keynotes & workshops</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-              Actionable, zero-fluff talks and internal team workshops on AI, Growth, Paid Media, and Marketing Strategy.
-            </p>
-          </div>
-          <div class="mt-6 font-bold text-sm text-slate-950 group-hover:translate-x-1 transition-transform">
-            Book for an event →
-          </div>
-        </a>
-
+      <div class="social-reason-grid">
+        <article class="social-reason-card">
+          <svg class="social-reason-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="m7 9 5 3-5 3zM16 12s1.5-2.5 4-2.5 4 2.5 4 2.5-1.5 2.5-4 2.5-4-2.5-4-2.5Z"/><circle cx="20" cy="12" r=".7"/></svg>
+          <h3>Discovery beyond followers.</h3>
+          <p>Raf Tours had 17,390 Instagram views in 28 days, mostly from people who did not follow yet, led by short video.</p>
+        </article>
+        <article class="social-reason-card">
+          <svg class="social-reason-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m5 16 5-5 4 3 6-8"/><path d="M15 6h5v5"/></svg>
+          <h3>Growth with proof.</h3>
+          <p>Urbanature engagement +70%, followers +35% in three months, click-through rate +15%, organic traffic +9%.</p>
+        </article>
+        <article class="social-reason-card">
+          <svg class="social-reason-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="7"/><circle cx="10" cy="11" r="3"/><path d="m15 16 6 6M16 4l4 2v5c0 3-2 5-4 6-2-1-4-3-4-6V6z"/><path d="m14.5 10 1.2 1.2 2.2-2.4"/></svg>
+          <h3>Paid media that protects quality.</h3>
+          <p>Your Home Berlin qualified B2B opportunities +35% on a small monthly budget. Contracts around ten times campaign investment.</p>
+        </article>
+        <article class="social-reason-card">
+          <svg class="social-reason-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v16H4z"/><path d="M8 7h8m-8 3h8m-8 3h5"/><circle cx="8" cy="20" r="2"/><circle cx="16" cy="20" r="2"/><path d="M4 19h2m4 0h4m4 0h2"/></svg>
+          <h3>Employer branding people actually read.</h3>
+          <p>DeVry Flow reached 4,000+ views per edition across 5,000+ employees in 18 states. Branding results +73%.</p>
+        </article>
+        <article class="social-reason-card">
+          <svg class="social-reason-card-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l3 3h2v8H4z"/><circle cx="10" cy="13" r="3"/><path d="m5 18 4-4 3 3 2-2 3 3M7 7l1-3h7l1 3"/></svg>
+          <h3>Content from real places.</h3>
+          <p>Shoot, write and publish from the field, from apartment tours to 150+ hiking events with 1,000 to 1,500+ participants.</p>
+        </article>
+      </div>
+      <div class="social-reasons-cta">
+        <p>Hiring for social media, paid social or employer branding? Send me the role at motafer353@gmail.com or connect on LinkedIn.</p>
+        <div class="social-contact-links">
+          <a class="social-contact-link" href="mailto:motafer353@gmail.com">Email Rafael</a>
+          <a class="social-contact-link social-contact-link--secondary" href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="social-contact-link social-contact-link--secondary" href="https://wa.me/353899428390" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
@@ -648,6 +744,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-sm font-medium text-slate-600">
       <a href="https://www.linkedin.com/in/rafaelmotafer/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">LinkedIn</a>
     </div>
+    <p class="max-w-6xl mx-auto px-4 sm:px-6 pb-5 text-xs text-slate-400">Designed, prompted and published by me with AI in VS Code and GitHub Pages, with Muse.</p>
   </footer>
 
   <script>
