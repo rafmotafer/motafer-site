@@ -133,6 +133,25 @@
     .ai-case-meta-secondary + .ai-case-meta-secondary { margin-top: 0.35rem; }
     .ai-case-meta-secondary + p:not(.ai-case-meta-secondary) { margin-top: 0.9rem; }
     .ai-case-meta-secondary strong { color: #475569; font-weight: 600; }
+    .persona-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .persona-filter button {
+      padding: 0.55rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .persona-filter button[aria-pressed="true"] {
+      border-color: #0d63a5;
+      background: #0d63a5;
+      color: #ffffff;
+    }
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -159,6 +178,7 @@
       border-color: #7c3aed;
       color: #7c3aed;
     }
+    [hidden] { display: none !important; }
     .portfolio-stack-panel {
       margin-block: 2rem;
       padding: 1rem 1.25rem;
@@ -483,6 +503,12 @@
         <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="12" rx="2"/><path d="M12 4v4M3 11v5m18-5v5M9 13h.01M15 13h.01M9 17h6"/><circle cx="12" cy="3" r="1"/></svg>
         <span class="ai-strategy-title-label">AI STRATEGY PORTFOLIO</span>
       </h2>
+      <div class="persona-filter mt-6" role="tablist" aria-label="Filter portfolio by persona">
+        <button type="button" role="tab" aria-selected="true" aria-pressed="true" data-persona-filter="all">All</button>
+        <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-persona-filter="ai">AI &amp; GEO</button>
+        <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-persona-filter="social">Social &amp; Paid</button>
+        <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-persona-filter="photo">Photo &amp; Video</button>
+      </div>
       <div class="mt-8 grid md:grid-cols-2 gap-6">
         <article class="ai-case-card border border-slate-200 p-6">
           <h3 class="flex items-center gap-3 text-lg font-extrabold text-slate-950">
@@ -613,7 +639,7 @@
       </div>
     </section>
 
-    <details id="social-media-portfolio" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+    <details id="social-media-portfolio" data-persona="social" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
       <summary class="flex cursor-pointer items-center gap-3 text-3xl sm:text-4xl font-semibold text-slate-950">
         <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 21h8m-4-4v4M8 9h.01M12 9h.01M16 9h.01"/></svg>
         <span class="ai-strategy-title-label">SOCIAL MEDIA</span>
@@ -737,7 +763,7 @@
       </div>
     </details>
 
-    <details id="video-photo-portfolio" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
+    <details id="video-photo-portfolio" data-persona="photo" class="portfolio-collapsible max-w-6xl mx-auto px-4 sm:px-6 mt-14">
       <summary class="flex cursor-pointer items-center gap-3 text-3xl sm:text-4xl font-semibold text-slate-950">
         <svg aria-hidden="true" class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="m10 10 5 3-5 3zM8 3h8"/></svg>
         <span class="ai-strategy-title-label">VIDEO AND PHOTO</span>
@@ -875,6 +901,30 @@
     </nav>
   </footer>
   <script>
+    const personaFilterButtons = document.querySelectorAll("[data-persona-filter]");
+    const aiPortfolio = document.getElementById("ai-strategy-portfolio");
+    const socialPortfolio = document.getElementById("social-media-portfolio");
+    const photoPortfolio = document.getElementById("video-photo-portfolio");
+
+    personaFilterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.personaFilter;
+
+        personaFilterButtons.forEach((tab) => {
+          const active = tab === button;
+          tab.setAttribute("aria-selected", String(active));
+          tab.setAttribute("aria-pressed", String(active));
+        });
+
+        aiPortfolio.hidden = filter !== "all" && filter !== "ai";
+        socialPortfolio.hidden = filter !== "all" && filter !== "social";
+        photoPortfolio.hidden = filter !== "all" && filter !== "photo";
+
+        if (filter === "social") socialPortfolio.open = true;
+        if (filter === "photo") photoPortfolio.open = true;
+      });
+    });
+
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("theme");
 
