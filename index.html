@@ -901,6 +901,15 @@
     </nav>
   </footer>
   <script>
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("hidden") === false;
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      mobileMenuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
     const personaFilterButtons = document.querySelectorAll("[data-persona-filter]");
     const aiPortfolio = document.getElementById("ai-strategy-portfolio");
     const socialPortfolio = document.getElementById("social-media-portfolio");
